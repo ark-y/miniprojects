@@ -26,7 +26,7 @@ function drawGrid(container){
 
 function startup() {
 
-    const game = document.createElement('game');
+    const game = document.getElementById('game');
     drawGrid(game);
 }
 
