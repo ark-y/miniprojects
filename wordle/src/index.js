@@ -24,4 +24,10 @@ function drawGrid(container){
     container.appendChild(grid);
 }
 
+function startup() {
 
+    const game = document.createElement('game');
+    drawGrid(game);
+}
+
+startup();
