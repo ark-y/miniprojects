@@ -1,3 +1,21 @@
+const state = {
+    grid: Array(6)
+        .fill()
+        .map(() => Array(5).fill('')),
+    currentRow: 0,
+    currentCol: 0,
+};
+
+function updateGrid(){
+    for (let i = 0; i < state.grid.length; i++){
+        for (let j = 0; j < state.grid[i].length; j++){
+            const box = document.getElementById(`box${i}${j}`);
+            box.textContent = state.grid[i][j];
+        }
+    }
+}
+
+
 function drawBox(container, row, col, letter = '') {
 
     const box = document.createElement('div');
@@ -24,10 +42,49 @@ function drawGrid(container){
     container.appendChild(grid);
 }
 
+function registerKeyEvent(){
+    document.body.onkeydown = (e) => {
+
+        //if the key pressed is the enter key...
+        if (key === 'Enter'){
+
+            //check if there 5 letter inputed
+            if (state.currentCol === 5){
+
+                const word = getCurrentWord();
+
+                //check if the word is valid
+                if (isWordValid(word)){
+
+                    //if it is - show the correct and incorrect letters
+                    revealWord(word);
+                    state.currentRow++;
+                    state.currentCol = 0;
+
+                } else { alert('Not a valid word.') };
+            }
+        }
+
+        //if backspace is pressed, remove the letter 
+        if (key === 'Backspace'){
+            removeLetter();
+        }
+
+        //if any letter key is pressed, add the letter
+        if (isLetter(key)){
+            addLetter(key);
+        }
+
+        updateGrid();
+    };
+}
+
 function startup() {
 
     const game = document.getElementById('game');
     drawGrid(game);
+
+    registerKeyEvent();
 }
 
 startup();
