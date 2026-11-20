@@ -47,6 +47,8 @@ function drawGrid(container){
 
 function registerKeyEvent(){
     document.body.onkeydown = (e) => {
+        
+        const key = e.key;
 
         //if the key pressed is the enter key...
         if (key === 'Enter'){
@@ -123,7 +125,7 @@ function isLetter(key){
     return key.length === 1 && key.match(/[a-z]/i);
 }
 
-function addLetter(){
+function addLetter(letter){
     if (state.currentCol === 5) return;
 
     state.grid[state.currentRow][state.currentCol] = letter;
@@ -144,6 +146,8 @@ function startup() {
     drawGrid(game);
 
     registerKeyEvent();
+
+    console.log(state.secret);
 }
 
 startup();
