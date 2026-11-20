@@ -1,4 +1,7 @@
+const dictionary = ['earth', 'plane', 'crane', 'audio', 'house']
+
 const state = {
+    secret: dictionary[Math.floor(Math.random() * dictionary.length)],
     grid: Array(6)
         .fill()
         .map(() => Array(5).fill('')),
@@ -77,6 +80,15 @@ function registerKeyEvent(){
 
         updateGrid();
     };
+}
+
+function getCurrentWord(){
+    return state.grid[state.currentRow].reduce((prev,curr) => prev + curr);
+}
+
+function isWordValid(word){
+    //this function require the use of the dictionary 
+    return dictionary.includes(word);
 }
 
 function startup() {
