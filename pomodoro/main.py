@@ -29,6 +29,14 @@ class MainWindow(QMainWindow):
         stop_button = QPushButton("Stop")
         stop_button.clicked.connect(self.stop_timer)
 
+    def start_timer(self):
+
+    def pause_timer(self):
+
+    def stop_timer(self):
+
+    def rest_state(self):
+
 
 app = QApplication(sys.argv)
 window = MainWindow()
